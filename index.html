@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="SmileZone Dental Clinic – Premium dental care in Nungambakkam, Chennai. Implants, whitening, braces, emergency care. Book on WhatsApp."/>
+<title>SmileZone Dental | Nungambakkam, Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════
+   TOKENS
+══════════════════════════════════ */
+:root{
+  --teal:     #0a9396;
+  --teal-d:   #007f82;
+  --teal-l:   #94d2bd;
+  --teal-p:   #e0f5f4;
+  --navy:     #051923;
+  --navy-m:   #0b2e3e;
+  --cream:    #f7fffd;
+  --white:    #ffffff;
+  --slate:    #5a7184;
+  --slate-l:  #9bb5c4;
+  --border:   #dceeed;
+  --gold:     #e9c46a;
+  --coral:    #e76f51;
+  --green:    #2dc653;
+  --r:        14px;
+  --r-lg:     20px;
+  --r-xl:     26px;
+}
+
+/* ══════════════════════════════════
+   CRITICAL: NO HORIZONTAL OVERFLOW
+══════════════════════════════════ */
+html{
+  box-sizing:border-box;
+  overflow-x:hidden;          /* kills the right gap at root */
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;padding:0;
+  max-width:100%;             /* nothing wider than its parent */
+}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  overflow-x:hidden;          /* double insurance */
+  line-height:1.6;
+  -webkit-overflow-scrolling:touch;
+  width:100%;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{
+  font-family:inherit;
+  font-size:16px;             /* stops iOS zoom */
+}
+
+/* ══════════════════════════════════
+   LAYOUT
+══════════════════════════════════ */
+.wrap{
+  width:100%;
+  max-width:1100px;
+  margin-inline:auto;
+  padding-inline:16px;        /* consistent side padding */
+}
+section{padding:56px 0}
+
+/* ══════════════════════════════════
+   TYPE
+══════════════════════════════════ */
+.serif{font-family:'Lora',serif}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+h1{font-family:'Lora',serif;font-size:clamp(1.9rem,7.5vw,3rem);font-weight:700;line-height:1.15}
+h2{font-family:'Lora',serif;font-size:clamp(1.6rem,5.5vw,2.4rem);font-weight:700;line-height:1.2}
+h3{font-size:1rem;font-weight:700;line-height:1.3}
+p{color:var(--slate);font-size:.92rem;line-height:1.75}
+
+/* ══════════════════════════════════
+   BUTTONS (min 48px touch target)
+══════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;min-height:48px;padding:12px 22px;
+  border-radius:50px;font-weight:700;font-size:.9rem;
+  transition:all .2s ease;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+.btn-teal {background:var(--teal);color:#fff;box-shadow:0 4px 16px rgba(10,147,150,.3)}
+.btn-teal:active{background:var(--teal-d);transform:scale(.97)}
+.btn-white{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn-white:active{background:var(--teal-p)}
+.btn-navy {background:var(--navy);color:#fff}
+.btn-navy:active{opacity:.85}
+.btn-wa   {background:#25d366;color:#fff;box-shadow:0 4px 16px rgba(37,211,102,.35)}
+.btn-wa:active{background:#1dba58;transform:scale(.97)}
+.btn-full {width:100%}
+.btn-outline{border:2px solid var(--teal);color:var(--teal);background:transparent}
+.btn-outline:active{background:var(--teal-p)}
+
+/* ══════════════════════════════════
+   FLOATING BUTTONS
+══════════════════════════════════ */
+.fab{
+  position:fixed;right:16px;z-index:9999;
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s;
+}
+.fab:active{transform:scale(.9)}
+.fab-wa  {bottom:calc(16px + env(safe-area-inset-bottom));background:#25d366}
+.fab-call{bottom:calc(76px + env(safe-area-inset-bottom));background:var(--teal)}
+.fab svg {width:24px;height:24px;fill:#fff}
+.fab .fab-icon{font-size:1.2rem}
+
+/* ══════════════════════════════════
+   NAVBAR  ← key fix: proper height + padding-top on hero
+══════════════════════════════════ */
+.navbar{
+  position:fixed;top:0;left:0;
+  width:100%;                 /* NOT 100vw — avoids scrollbar-caused overflow */
+  height:56px;
+  z-index:10000;
+  transition:background .3s,box-shadow .3s;
+}
+.navbar.scrolled{
+  background:rgba(5,25,35,.95);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(255,255,255,.06);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%;gap:10px;
+  padding-inline:16px;        /* match .wrap padding */
+}
+.nav-logo{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.logo-box{width:34px;height:34px;border-radius:9px;background:var(--teal);display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.logo-name{font-family:'Lora',serif;font-weight:700;font-size:.95rem;color:#fff;white-space:nowrap}
+.logo-city{font-size:.58rem;color:var(--teal-l);letter-spacing:.07em;display:block}
+/* Desktop links */
+.nav-links{display:none;gap:4px}
+@media(min-width:768px){
+  .nav-links{display:flex}
+  .nav-links a{padding:7px 13px;border-radius:50px;font-size:.83rem;font-weight:600;color:rgba(255,255,255,.75);transition:.2s}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+}
+.nav-book{display:none}
+@media(min-width:768px){.nav-book{display:flex}}
+/* Hamburger */
+.hamburger{
+  display:flex;flex-direction:column;gap:5px;
+  padding:10px;cursor:pointer;border-radius:8px;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(min-width:768px){.hamburger{display:none}}
+.hamburger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-4px)}
+
+/* Mobile drawer */
+.drawer{
+  position:fixed;inset:0;
+  background:var(--navy);
+  z-index:9998;
+  display:flex;flex-direction:column;
+  padding:72px 28px 40px;
+  transform:translateX(100%);
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+  width:100%;                 /* full width, no overflow */
+}
+.drawer.open{transform:translateX(0)}
+.drawer a{
+  font-family:'Lora',serif;font-size:1.5rem;font-weight:700;
+  color:#fff;padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  transition:color .2s;
+}
+.drawer a:active{color:var(--teal-l)}
+.drawer-btns{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+
+/* ══════════════════════════════════
+   HERO — full-width, no gap
+══════════════════════════════════ */
+#hero{
+  background:var(--navy);
+  padding:0;
+  /* padding-top equals navbar height so content is never hidden */
+  padding-top:56px;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  width:100%;
+}
+.hero-photo{
+  width:100%;
+  height:52vmax;max-height:380px;
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+}
+.hero-photo img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 30%;
+  filter:brightness(.55);
+  display:block;
+}
+/* Gradient fade into dark body below */
+.hero-photo::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:100px;
+  background:linear-gradient(to bottom,transparent,var(--navy));
+}
+/* Pill badge on photo */
+.hero-pill{
+  position:absolute;top:14px;left:14px;
+  background:rgba(10,147,150,.92);backdrop-filter:blur(6px);
+  color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  padding:6px 13px;border-radius:50px;
+  display:flex;align-items:center;gap:6px;z-index:2;
+}
+.hero-pill::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:#caffbf;box-shadow:0 0 0 3px rgba(202,255,191,.3);
+  animation:blink 2s ease-in-out infinite;
+  flex-shrink:0;
+}
+@keyframes blink{0%,100%{box-shadow:0 0 0 3px rgba(202,255,191,.3)}50%{box-shadow:0 0 0 6px rgba(202,255,191,.1)}}
+
+/* Hero text area */
+.hero-body{
+  flex:1;
+  padding:24px 20px calc(88px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:14px;
+}
+.hero-body .eyebrow{margin-bottom:2px}
+.hero-body h1{color:#fff}
+.hero-body h1 em{color:var(--teal-l);font-style:italic}
+.hero-lead{color:rgba(255,255,255,.62);font-size:.95rem;max-width:420px}
+.hero-btns{display:flex;flex-direction:column;gap:10px}
+@media(min-width:400px){.hero-btns{flex-direction:row;flex-wrap:wrap}}
+
+/* Stats bar */
+.hero-stats{
+  display:flex;gap:0;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);overflow:hidden;
+}
+.hs{
+  flex:1;text-align:center;padding:12px 6px;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.hs:last-child{border-right:none}
+.hs .n{font-family:'Lora',serif;font-size:1.4rem;font-weight:700;color:#fff;line-height:1}
+.hs .n span{color:var(--teal-l)}
+.hs .l{font-size:.63rem;color:rgba(255,255,255,.4);margin-top:3px}
+
+/* ══════════════════════════════════
+   BOOK STRIP
+══════════════════════════════════ */
+.book-strip{
+  background:var(--teal);padding:16px 0;
+  width:100%;
+}
+.book-strip-inner{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.book-strip p{color:#fff;font-size:.88rem;font-weight:600}
+.book-strip p span{font-weight:800;display:block}
+
+/* ══════════════════════════════════
+   TRUST PILLS
+══════════════════════════════════ */
+.trust-bar{background:#fff;padding:14px 0;border-bottom:1px solid var(--border)}
+.trust-scroll{
+  display:flex;gap:0;
+  overflow-x:auto;padding-inline:16px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.trust-scroll::-webkit-scrollbar{display:none}
+.trust-item{
+  flex-shrink:0;display:flex;align-items:center;gap:7px;
+  padding:6px 16px;border-right:1px solid var(--border);white-space:nowrap;
+}
+.trust-item:last-child{border-right:none}
+.ti-icon{font-size:1.1rem}
+.ti-text{font-size:.75rem;font-weight:700;color:var(--navy)}
+.ti-sub {font-size:.65rem;color:var(--slate-l)}
+
+/* ══════════════════════════════════
+   SECTION HEADER
+══════════════════════════════════ */
+.sh{margin-bottom:28px}
+.sh .eyebrow{display:block;margin-bottom:6px}
+.sh h2{margin-bottom:8px}
+.sh.center{text-align:center}
+.sh.center p{margin-inline:auto}
+.gold-bar{width:40px;height:3px;background:var(--gold);border-radius:2px;margin-top:10px}
+.gold-bar.c{margin-inline:auto}
+
+/* ══════════════════════════════════
+   SERVICES — horizontal scroll on mobile, grid on tablet
+══════════════════════════════════ */
+#services{background:var(--cream)}
+.swipe-scroll{
+  display:flex;gap:12px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  /* negative margin trick to allow full-bleed on mobile */
+  margin-inline:-16px;
+  padding-inline:16px;
+}
+.swipe-scroll::-webkit-scrollbar{display:none}
+@media(min-width:640px){
+  .swipe-scroll{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    overflow-x:visible;padding-bottom:0;
+    margin-inline:0;padding-inline:0;
+  }
+}
+
+/* Service card */
+.svc-card{
+  flex-shrink:0;width:200px;
+  background:#fff;border-radius:var(--r-lg);
+  border:1.5px solid var(--border);
+  overflow:hidden;
+  scroll-snap-align:start;
+  transition:border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(min-width:640px){.svc-card{width:auto}}
+.svc-card.hot{border-color:var(--teal)}
+.svc-img{
+  height:120px;overflow:hidden;position:relative;
+  background:var(--teal-p);  /* fallback color if image fails */
+}
+.svc-img img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform .4s;
+}
+.svc-card:hover .svc-img img{transform:scale(1.05)}
+/* Colored overlay so text on tag is always readable */
+.svc-tag{
+  position:absolute;top:8px;left:8px;
+  background:var(--teal);color:#fff;
+  font-size:.62rem;font-weight:800;letter-spacing:.07em;
+  padding:3px 9px;border-radius:50px;
+}
+.svc-body{padding:14px}
+.svc-em{font-size:1.3rem;margin-bottom:6px}
+.svc-body h3{font-size:.9rem;color:var(--navy);margin-bottom:4px}
+.svc-body p{font-size:.78rem;color:var(--slate);line-height:1.5}
+
+/* Swipe hint dots */
+.dot-row{display:flex;justify-content:center;gap:5px;margin-top:12px}
+@media(min-width:640px){.dot-row{display:none}}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--border);transition:all .2s;
+}
+.dot.on{background:var(--teal);width:16px;border-radius:3px}
+
+/* ══════════════════════════════════
+   WHY US
+══════════════════════════════════ */
+#why{background:var(--navy);padding:56px 0}
+.why-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:rgba(255,255,255,.05);
+  border-radius:var(--r-xl);overflow:hidden;
+}
+@media(min-width:640px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+.why-item{background:var(--navy-m);padding:24px 18px;transition:background .2s}
+.why-item:active{background:rgba(255,255,255,.05)}
+.wi-num{font-family:'Lora',serif;font-size:2rem;font-weight:700;color:rgba(10,147,150,.18);line-height:1;margin-bottom:6px}
+.wi-icon{font-size:1.5rem;margin-bottom:8px}
+.why-item h3{color:#fff;font-size:.88rem;margin-bottom:5px}
+.why-item p{font-size:.78rem;color:rgba(255,255,255,.4)}
+
+/* ══════════════════════════════════
+   ABOUT — stack on mobile, grid on tablet
+══════════════════════════════════ */
+#about{background:#fff}
+.about-wrap{display:flex;flex-direction:column;gap:24px}
+@media(min-width:720px){
+  .about-wrap{flex-direction:row;align-items:flex-start;gap:48px}
+  .about-img-col{flex:0 0 48%}
+  .about-text-col{flex:1}
+}
+.doc-photo{
+  width:100%;
+  max-height:320px;
+  object-fit:cover;object-position:top;
+  border-radius:var(--r-xl);
+  box-shadow:0 12px 36px rgba(10,147,150,.15);
+  display:block;
+}
+@media(min-width:720px){.doc-photo{max-height:460px}}
+
+/* Award chip that overlaps the photo bottom */
+.award-chip{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--teal);color:#fff;
+  border-radius:var(--r);padding:10px 16px;
+  margin-top:-22px;margin-left:16px;position:relative;
+  box-shadow:0 6px 20px rgba(10,147,150,.4);
+  font-size:.82rem;font-weight:700;
+}
+.award-chip .big{font-family:'Lora',serif;font-size:1.5rem;font-weight:700;line-height:1}
+
+.about-text-col .eyebrow{display:block;margin-bottom:6px;margin-top:24px}
+@media(min-width:720px){.about-text-col .eyebrow{margin-top:0}}
+.about-text-col h2{margin-bottom:4px}
+.doc-sub{font-size:.85rem;color:var(--teal);font-weight:700;margin-bottom:12px}
+.about-text-col p{margin-bottom:10px}
+.quals{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.qual{
+  display:flex;align-items:center;gap:10px;
+  background:var(--teal-p);border-radius:var(--r);padding:11px 14px;
+}
+.qual-i{width:32px;height:32px;border-radius:8px;background:var(--teal);display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
+.qual span{font-size:.82rem;font-weight:600;color:var(--navy)}
+.about-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+
+/* ══════════════════════════════════
+   REVIEWS
+══════════════════════════════════ */
+#reviews{background:var(--cream)}
+.rev-scroll{
+  display:flex;gap:12px;
+  overflow-x:auto;padding-bottom:10px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  margin-inline:-16px;padding-inline:16px;
+}
+.rev-scroll::-webkit-scrollbar{display:none}
+@media(min-width:640px){
+  .rev-scroll{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    overflow-x:visible;padding-bottom:0;
+    margin-inline:0;padding-inline:0;
+  }
+}
+.rev-card{
+  flex-shrink:0;width:78vw;max-width:300px;
+  background:#fff;border-radius:var(--r-lg);padding:20px;
+  border:1.5px solid var(--border);
+  scroll-snap-align:start;position:relative;
+}
+@media(min-width:640px){.rev-card{width:auto;max-width:none}}
+.rev-q{position:absolute;top:10px;right:14px;font-family:'Lora',serif;font-size:3.5rem;font-weight:700;color:rgba(10,147,150,.1);line-height:1}
+.rev-stars{color:var(--gold);font-size:.9rem;margin-bottom:10px;letter-spacing:2px}
+.rev-text{font-size:.85rem;font-style:italic;color:var(--navy-m);margin-bottom:16px;line-height:1.7}
+.rev-author{display:flex;align-items:center;gap:10px}
+.rev-av{
+  width:38px;height:38px;border-radius:50%;overflow:hidden;
+  flex-shrink:0;background:var(--teal-p);
+}
+.rev-av img{width:100%;height:100%;object-fit:cover}
+.rev-name{font-size:.85rem;font-weight:700;color:var(--navy)}
+.rev-loc {font-size:.72rem;color:var(--slate-l)}
+.g-row{
+  margin-top:24px;display:flex;align-items:center;
+  justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.g-badge{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:50px;padding:9px 18px;
+  box-shadow:0 3px 12px rgba(0,0,0,.06);
+}
+.g-g{font-weight:900;font-size:1rem;color:#4285f4}
+.g-score{font-family:'Lora',serif;font-size:1.1rem;font-weight:700}
+.g-count{font-size:.72rem;color:var(--slate-l)}
+
+/* ══════════════════════════════════
+   PRICING
+══════════════════════════════════ */
+#pricing{background:var(--navy);padding:56px 0}
+.price-scroll{
+  display:flex;gap:12px;
+  overflow-x:auto;padding-bottom:10px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  margin-inline:-16px;padding-inline:16px;
+}
+.price-scroll::-webkit-scrollbar{display:none}
+@media(min-width:640px){
+  .price-scroll{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    overflow-x:visible;padding-bottom:0;
+    margin-inline:0;padding-inline:0;
+  }
+}
+.pc{
+  flex-shrink:0;width:76vw;max-width:280px;
+  background:var(--navy-m);border:1.5px solid rgba(255,255,255,.08);
+  border-radius:var(--r-xl);padding:24px 20px;
+  scroll-snap-align:start;
+}
+@media(min-width:640px){.pc{width:auto;max-width:none}}
+.pc.pop{border-color:var(--teal);position:relative}
+.pop-tag{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--teal);color:#fff;font-size:.65rem;font-weight:800;
+  letter-spacing:.1em;padding:4px 14px;border-radius:50px;white-space:nowrap;
+}
+.pc-name{font-family:'Lora',serif;color:#fff;font-size:1.1rem;margin-bottom:4px}
+.pc-desc{font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:16px}
+.pc-price{display:flex;align-items:baseline;gap:2px;margin-bottom:2px}
+.pc-curr{color:var(--teal-l);font-size:.95rem;font-weight:700}
+.pc-num {font-family:'Lora',serif;font-size:2.4rem;font-weight:700;color:#fff;line-height:1}
+.pc-per {font-size:.75rem;color:rgba(255,255,255,.3);margin-bottom:16px}
+.pc-div {height:1px;background:rgba(255,255,255,.07);margin:14px 0}
+.pc-feat{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.pf{display:flex;align-items:flex-start;gap:7px;font-size:.82rem}
+.ck{color:var(--teal-l);flex-shrink:0;margin-top:1px}
+.cx{color:rgba(255,255,255,.18);flex-shrink:0;margin-top:1px}
+.pt{color:rgba(255,255,255,.72)}
+.pm{color:rgba(255,255,255,.22)}
+
+/* ══════════════════════════════════
+   HOURS
+══════════════════════════════════ */
+#hours{background:#fff}
+.hours-card{
+  background:var(--cream);border-radius:var(--r-xl);
+  border:1.5px solid var(--border);overflow:hidden;
+}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table thead th{
+  background:var(--teal);color:#fff;
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:11px 14px;text-align:left;
+}
+.hours-table tbody td{
+  padding:11px 14px;font-size:.85rem;
+  border-bottom:1px solid var(--border);color:var(--slate);
+}
+.hours-table tbody td:first-child{font-weight:700;color:var(--navy)}
+.hours-table tbody tr:last-child td{border-bottom:none}
+.hours-table .td{background:rgba(10,147,150,.06)}
+.hours-table .td td:first-child{color:var(--teal)}
+.tag-o{display:inline-block;background:rgba(10,147,150,.12);color:var(--teal);font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:50px}
+.tag-c{display:inline-block;background:rgba(231,111,81,.1);color:var(--coral);font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:50px}
+.hours-note{
+  padding:12px 16px;background:rgba(10,147,150,.07);
+  border-top:1.5px solid rgba(10,147,150,.14);
+  font-size:.8rem;color:var(--teal);font-weight:600;
+}
+.emerg-card{
+  margin-top:16px;background:var(--navy);
+  border-radius:var(--r-xl);padding:24px 20px;
+}
+.emerg-card h3{font-family:'Lora',serif;font-size:1.3rem;color:#fff;margin-bottom:8px}
+.emerg-card p{font-size:.85rem;color:rgba(255,255,255,.55);margin-bottom:16px}
+.emerg-card a{
+  display:flex;align-items:center;gap:8px;
+  background:var(--teal);color:#fff;
+  padding:13px 18px;border-radius:var(--r);font-weight:700;font-size:.95rem;
+}
+
+/* ══════════════════════════════════
+   GALLERY
+══════════════════════════════════ */
+#gallery{background:var(--cream)}
+.gal-grid{
+  display:grid;gap:10px;
+  grid-template-columns:repeat(2,1fr);
+}
+@media(min-width:480px){.gal-grid{grid-template-columns:repeat(3,1fr)}}
+.gal-item{
+  border-radius:var(--r);overflow:hidden;
+  position:relative;aspect-ratio:4/3;
+  background:var(--teal-p);
+}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal-item:active img{transform:scale(1.04)}
+.gal-cap{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(5,25,35,.7) 0%,transparent 55%);
+  display:flex;align-items:flex-end;padding:10px;
+}
+.gal-cap span{font-size:.72rem;font-weight:700;color:#fff}
+
+/* ══════════════════════════════════
+   CONTACT
+══════════════════════════════════ */
+#contact{background:var(--teal-p)}
+.ci-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;
+}
+.ci-box{
+  background:#fff;border-radius:var(--r);padding:13px;
+  border:1.5px solid var(--border);display:flex;gap:10px;align-items:flex-start;
+}
+.ci-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.ci-label{font-size:.65rem;color:var(--slate-l);margin-bottom:1px}
+.ci-val  {font-size:.8rem;font-weight:700;color:var(--navy)}
+.form-card{
+  background:#fff;border-radius:var(--r-xl);padding:22px 18px;
+  box-shadow:0 6px 32px rgba(0,0,0,.07);border:1.5px solid var(--border);
+}
+@media(min-width:480px){.form-card{padding:32px 28px}}
+.form-title{
+  font-family:'Lora',serif;font-size:1.2rem;color:var(--navy);
+  margin-bottom:18px;padding-bottom:14px;border-bottom:1.5px solid var(--border);
+}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.75rem;font-weight:700;color:var(--slate);letter-spacing:.04em;margin-bottom:6px}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:12px 14px;
+  background:var(--cream);border:1.5px solid var(--border);
+  border-radius:var(--r);font-size:16px;color:var(--navy);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(10,147,150,.12);
+  background:#fff;
+}
+.fg textarea{resize:vertical;min-height:100px}
+.fg select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%235a7184' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:36px;
+}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:380px){.row2{grid-template-columns:1fr}}
+.form-submit{
+  width:100%;padding:14px;border-radius:var(--r);
+  background:var(--teal);color:#fff;font-size:.95rem;font-weight:800;
+  min-height:50px;transition:background .2s;
+}
+.form-submit:active{background:var(--teal-d)}
+.form-privacy{font-size:.68rem;color:var(--slate-l);text-align:center;margin-top:8px}
+.form-success{display:none;text-align:center;padding:32px 16px}
+.form-success .si{font-size:2.8rem;display:block;margin-bottom:12px}
+.form-success h3{font-family:'Lora',serif;color:var(--navy);margin-bottom:8px}
+
+/* ══════════════════════════════════
+   MAP
+══════════════════════════════════ */
+#map{padding:0}
+.map-wrap{position:relative;height:320px;width:100%}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+.map-card{
+  position:absolute;bottom:14px;left:14px;right:14px;
+  background:#fff;border-radius:var(--r-lg);padding:14px 16px;
+  box-shadow:0 6px 28px rgba(0,0,0,.18);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-top:3px solid var(--teal);
+}
+.map-info h4{font-family:'Lora',serif;font-size:.95rem;color:var(--navy);margin-bottom:2px}
+.map-info p {font-size:.75rem;color:var(--slate)}
+.map-dir{
+  display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+  background:var(--teal);color:#fff;font-size:.78rem;font-weight:700;
+  padding:9px 13px;border-radius:50px;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer{
+  background:var(--navy);
+  padding:44px 0 24px;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+.footer-logo{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.fl-box{width:36px;height:36px;border-radius:9px;background:var(--teal);display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.fl-name{font-family:'Lora',serif;font-weight:700;font-size:1rem;color:#fff}
+.fl-city{font-size:.6rem;color:var(--teal-l);letter-spacing:.07em;display:block}
+.footer-about{font-size:.82rem;color:rgba(255,255,255,.4);max-width:300px;margin-bottom:20px}
+.soc-row{display:flex;gap:9px;margin-bottom:32px}
+.soc{
+  width:40px;height:40px;border-radius:9px;
+  background:rgba(255,255,255,.07);display:grid;place-items:center;
+  color:rgba(255,255,255,.6);transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.soc:active{background:var(--teal);color:#fff}
+.soc svg{width:16px;height:16px}
+.footer-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  margin-bottom:28px;padding-bottom:24px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+@media(min-width:560px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.fc h4{color:#fff;font-size:.82rem;font-weight:800;margin-bottom:12px;letter-spacing:.04em}
+.fc ul{display:flex;flex-direction:column;gap:7px}
+.fc ul a{font-size:.8rem;color:rgba(255,255,255,.4);transition:.2s}
+.fc ul a:active{color:var(--teal-l)}
+.footer-bottom{
+  display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;
+}
+@media(min-width:560px){.footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.28)}
+.footer-bottom a{color:var(--teal-l)}
+
+/* ══════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+</style>
+</head>
+<body>
+
+<!-- ═══ FLOATING ACTION BUTTONS ═══ -->
+<a class="fab fab-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+<a class="fab fab-call" href="tel:+919876543210" aria-label="Call">
+  <span class="fab-icon">📞</span>
+</a>
+
+<!-- ═══ NAVBAR ═══ -->
+<div class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <div class="logo-box">🦷</div>
+      <div>
+        <div class="logo-name">SmileZone Dental</div>
+        <span class="logo-city">Nungambakkam · Chennai</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-teal nav-book" href="https://wa.me/919876543210" target="_blank" style="padding:9px 16px;font-size:.8rem">📅 Book Now</a>
+    <div class="hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="#services"  class="dl">Services</a>
+  <a href="#about"     class="dl">About</a>
+  <a href="#gallery"   class="dl">Gallery</a>
+  <a href="#reviews"   class="dl">Reviews</a>
+  <a href="#pricing"   class="dl">Pricing</a>
+  <a href="#hours"     class="dl">Hours</a>
+  <a href="#contact"   class="dl">Contact</a>
+  <div class="drawer-btns">
+    <a class="btn btn-wa btn-full" href="https://wa.me/919876543210?text=Hi%20SmileZone!%20I'd%20like%20to%20book%20an%20appointment." target="_blank">💬 Book on WhatsApp</a>
+    <a class="btn btn-outline btn-full" href="tel:+919876543210" style="color:#fff;border-color:rgba(255,255,255,.25)">📞 Call Us</a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-photo">
+    <!-- Specific dental clinic / doctor image from Unsplash (direct photo ID, very reliable) -->
+    <img
+      src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800&q=80&auto=format&fit=crop"
+      alt="SmileZone Dental Clinic – Nungambakkam Chennai"
+      loading="eager"
+      onerror="this.style.display='none'"
+    />
+    <div class="hero-pill">Accepting New Patients</div>
+  </div>
+  <div class="hero-body">
+    <span class="eyebrow">★ Top-Rated Dental Clinic · Chennai</span>
+    <h1>Your Perfect<br/><em style="color:var(--teal-l);font-style:italic">Smile</em><br/>Starts Here</h1>
+    <p class="hero-lead">World-class dental care with a gentle touch — at SmileZone, Nungambakkam, Chennai.</p>
+    <div class="hero-btns">
+      <a class="btn btn-teal" href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20book%20an%20appointment." target="_blank" rel="noopener">💬 Book on WhatsApp</a>
+      <a class="btn btn-white" href="tel:+919876543210">📞 Call Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="n">15<span>+</span></div><div class="l">Years</div></div>
+      <div class="hs"><div class="n">10<span>K</span></div><div class="l">Patients</div></div>
+      <div class="hs"><div class="n">4.9<span>★</span></div><div class="l">Google</div></div>
+      <div class="hs"><div class="n">6<span>+</span></div><div class="l">Doctors</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOK STRIP ═══ -->
+<div class="book-strip">
+  <div class="wrap book-strip-inner">
+    <p><span>📅 Next slot: Today, 3:30 PM</span>Book in 30 seconds — no waiting.</p>
+    <a class="btn btn-white" href="https://wa.me/919876543210" target="_blank" style="flex-shrink:0;padding:10px 18px;font-size:.85rem">Book Now →</a>
+  </div>
+</div>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-scroll">
+    <div class="trust-item"><span class="ti-icon">🏆</span><div><div class="ti-text">IDA Certified</div><div class="ti-sub">Since 2009</div></div></div>
+    <div class="trust-item"><span class="ti-icon">🦷</span><div><div class="ti-text">6 Specialists</div><div class="ti-sub">On-site</div></div></div>
+    <div class="trust-item"><span class="ti-icon">😷</span><div><div class="ti-text">ISO Sterilised</div><div class="ti-sub">Hospital-Grade</div></div></div>
+    <div class="trust-item"><span class="ti-icon">💳</span><div><div class="ti-text">0% EMI</div><div class="ti-sub">All procedures</div></div></div>
+    <div class="trust-item"><span class="ti-icon">🚨</span><div><div class="ti-text">Emergency</div><div class="ti-sub">Same-day slots</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sh reveal">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Our Services</h2>
+      <div class="gold-bar"></div>
+      <p style="margin-top:8px">Tap a card to learn more · Swipe to explore all →</p>
+    </div>
+    <div class="swipe-scroll" id="svcScroll">
+
+      <!-- Card 1 – Consultation -->
+      <div class="svc-card hot reveal d1">
+        <div class="svc-img">
+          <img src="https://plus.unsplash.com/premium_photo-1666299763362-3fa8aa7669c4?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Dental consultation" loading="lazy" onerror="this.parentElement.style.background='#0a9396'"/>
+          <span class="svc-tag">Most Booked</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-em">🩺</div>
+          <h3>Consultation</h3>
+          <p>Full oral exam + digital X-rays + treatment plan.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 – Whitening -->
+      <div class="svc-card reveal d2">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=75&auto=format&fit=crop" alt="Teeth whitening" loading="lazy" onerror="this.parentElement.style.background='#e9c46a'"/>
+          <span class="svc-tag">Trending</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-em">✨</div>
+          <h3>Laser Whitening</h3>
+          <p>8 shades brighter in a single 60-min session.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 – Implants -->
+      <div class="svc-card reveal d3">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&q=75&auto=format&fit=crop" alt="Dental implants" loading="lazy" onerror="this.parentElement.style.background='#0a9396'"/>
+        </div>
+        <div class="svc-body">
+          <div class="svc-em">🦴</div>
+          <h3>Dental Implants</h3>
+          <p>Permanent titanium implants — lifelong natural results.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 – Braces -->
+      <div class="svc-card reveal d1">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=75&auto=format&fit=crop" alt="Braces and aligners" loading="lazy" onerror="this.parentElement.style.background='#94d2bd'"/>
+        </div>
+        <div class="svc-body">
+          <div class="svc-em">😁</div>
+          <h3>Braces & Aligners</h3>
+          <p>Metal, ceramic, or clear aligners for straight teeth.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 – Root Canal -->
+      <div class="svc-card reveal d2">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=400&q=75&auto=format&fit=crop" alt="Root canal treatment" loading="lazy" onerror="this.parentElement.style.background='#0a9396'"/>
+        </div>
+        <div class="svc-body">
+          <div class="svc-em">💉</div>
+          <h3>Painless Root Canal</h3>
+          <p>Advanced rotary tech — done in one visit.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 – Emergency -->
+      <div class="svc-card reveal d3">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=75&auto=format&fit=crop" alt="Emergency dental care" loading="lazy" onerror="this.parentElement.style.background='#e76f51'"/>
+          <span class="svc-tag" style="background:var(--coral)">24 / 7</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-em">🚨</div>
+          <h3>Emergency Care</h3>
+          <p>Same-day urgent appointments — always available.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="dot-row" id="svcDots">
+      <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh center reveal" style="margin-bottom:24px">
+      <span class="eyebrow" style="color:var(--teal-l)">Why SmileZone</span>
+      <h2 style="color:#fff;margin-top:4px">The SmileZone<br/>Difference</h2>
+      <div class="gold-bar c"></div>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <div class="wi-num">01</div>
+        <div class="wi-icon">🏆</div>
+        <h3>IDA Award-Winner</h3>
+        <p>Best Dental Clinic, Chennai Chapter 2022 & 2023.</p>
+      </div>
+      <div class="why-item">
+        <div class="wi-num">02</div>
+        <div class="wi-icon">🔬</div>
+        <h3>Latest Technology</h3>
+        <p>3D CBCT imaging, laser, same-day CAD/CAM crowns.</p>
+      </div>
+      <div class="why-item">
+        <div class="wi-num">03</div>
+        <div class="wi-icon">💊</div>
+        <h3>Pain-Free Guarantee</h3>
+        <p>Sedation options — zero anxiety for every patient.</p>
+      </div>
+      <div class="why-item">
+        <div class="wi-num">04</div>
+        <div class="wi-icon">♾️</div>
+        <h3>Lifetime Follow-Up</h3>
+        <p>Free check-ups for 1 full year after major procedures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-wrap">
+      <!-- Doctor photo -->
+      <div class="about-img-col reveal">
+        <img
+          class="doc-photo"
+          src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&q=80&auto=format&fit=crop"
+          alt="Dr. Kavitha Rajan – Chief Dental Surgeon SmileZone Chennai"
+          loading="lazy"
+          onerror="this.src='https://ui-avatars.com/api/?name=Dr+Kavitha&background=0a9396&color=fff&size=400&font-size=0.2'"
+        />
+        <div class="award-chip">
+          <div class="big">15+</div>
+          <div>
+            <div style="font-size:.72rem;font-weight:800">Years of</div>
+            <div style="font-size:.72rem">Excellence</div>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="about-text-col reveal d2">
+        <span class="eyebrow">Meet Your Dentist</span>
+        <h2>Dr. Kavitha Rajan</h2>
+        <p class="doc-sub">BDS · MDS Prosthodontics · ITI Fellow</p>
+        <p>With over 15 years of clinical excellence, Dr. Kavitha Rajan is one of Chennai's most trusted dental specialists. Trained at Madras Dental College, she blends genuine compassion with cutting-edge techniques for every patient — from a 5-year-old's first visit to complex implant cases.</p>
+        <p>Her philosophy is simple: every mouth is unique, so every treatment plan should be too.</p>
+        <div class="quals">
+          <div class="qual"><div class="qual-i">🎓</div><span>BDS – Madras Dental College, 2007</span></div>
+          <div class="qual"><div class="qual-i">🏥</div><span>MDS Prosthodontics – TN Govt Dental College, 2010</span></div>
+          <div class="qual"><div class="qual-i">🌐</div><span>ITI Fellow – Implantology, Zurich 2019</span></div>
+          <div class="qual"><div class="qual-i">🏆</div><span>IDA Best Clinician Award, Chennai 2022</span></div>
+        </div>
+        <div class="about-btns">
+          <a class="btn btn-teal" href="#contact">Book Appointment</a>
+          <a class="btn btn-outline" href="#reviews">Patient Stories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sh reveal" style="margin-bottom:20px">
+      <span class="eyebrow">Our Clinic</span>
+      <h2>Smile Gallery</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&q=75&auto=format&fit=crop" alt="Modern dental clinic reception" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="gal-cap"><span>Our Reception</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=400&q=75&auto=format&fit=crop" alt="Dental treatment room" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="gal-cap"><span>Treatment Room</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=75&auto=format&fit=crop" alt="Teeth whitening" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="gal-cap"><span>Whitening</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffbb3a2f7cd?w=400&q=75&auto=format&fit=crop" alt="Dental consultation" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="gal-cap"><span>Consultation</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=75&auto=format&fit=crop" alt="Dental team" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="gal-cap"><span>Our Team</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=400&q=75&auto=format&fit=crop" alt="Happy patient" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="gal-cap"><span>Happy Patients</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sh center reveal" style="margin-bottom:20px">
+      <span class="eyebrow">Patient Stories</span>
+      <h2>What Chennai Says</h2>
+      <div class="gold-bar c"></div>
+      <p style="margin-top:8px;font-size:.75rem;color:var(--slate-l)">← Swipe to read more →</p>
+    </div>
+    <div class="rev-scroll" id="revScroll">
+      <div class="rev-card reveal d1">
+        <div class="rev-q">"</div>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Dr. Kavitha changed my life. I had severe dental anxiety but she was incredibly patient. My root canal was completely painless. The clinic feels like a luxury spa!</p>
+        <div class="rev-author">
+          <div class="rev-av">
+            <img src="https://ui-avatars.com/api/?name=Meena+K&background=94d2bd&color=051923&size=80" alt="Meena K" loading="lazy"/>
+          </div>
+          <div>
+            <div class="rev-name">Meena Krishnamurthy</div>
+            <div class="rev-loc">Anna Nagar · 2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal d2">
+        <div class="rev-q">"</div>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Got implants after years of hesitation. The results are stunning — totally natural. I can eat anything again. Best decision I've made. Highly recommend SmileZone!</p>
+        <div class="rev-author">
+          <div class="rev-av">
+            <img src="https://ui-avatars.com/api/?name=Arun+S&background=e9c46a&color=051923&size=80" alt="Arun S" loading="lazy"/>
+          </div>
+          <div>
+            <div class="rev-name">Arun Subramaniam</div>
+            <div class="rev-loc">T. Nagar · 1 month ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal d3">
+        <div class="rev-q">"</div>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">My 8-year-old loves coming here — which shocked me! The team is amazing with children. Three years as patients and we'll never go anywhere else. Pure trust.</p>
+        <div class="rev-author">
+          <div class="rev-av">
+            <img src="https://ui-avatars.com/api/?name=Priya+R&background=0a9396&color=fff&size=80" alt="Priya R" loading="lazy"/>
+          </div>
+          <div>
+            <div class="rev-name">Priya Raghunathan</div>
+            <div class="rev-loc">Adyar · 3 weeks ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dot-row" id="revDots">
+      <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="g-row reveal">
+      <div class="g-badge">
+        <span class="g-g">G</span>
+        <div>
+          <div class="g-score">4.9 ★★★★★</div>
+          <div class="g-count">412 Google Reviews</div>
+        </div>
+      </div>
+      <a class="btn btn-navy" href="#" target="_blank">Read All</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sh center reveal" style="margin-bottom:32px">
+      <span class="eyebrow" style="color:var(--teal-l)">Transparent Pricing</span>
+      <h2 style="color:#fff;margin-top:4px">Simple, Honest Plans</h2>
+      <div class="gold-bar c"></div>
+      <p style="color:rgba(255,255,255,.4);margin-top:8px;font-size:.75rem">← Swipe to compare →</p>
+    </div>
+    <div class="price-scroll" id="priceScroll">
+      <div class="pc reveal d1">
+        <div class="pc-name">Essential</div>
+        <div class="pc-desc">Routine dental health maintenance.</div>
+        <div class="pc-price"><span class="pc-curr">₹</span><span class="pc-num">799</span></div>
+        <div class="pc-per">per consultation</div>
+        <div class="pc-div"></div>
+        <div class="pc-feat">
+          <div class="pf"><span class="ck">✓</span><span class="pt">Full oral examination</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Digital X-rays (2 views)</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Cleaning & scaling</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Hygiene guidance</span></div>
+          <div class="pf"><span class="cx">✗</span><span class="pm">Priority scheduling</span></div>
+          <div class="pf"><span class="cx">✗</span><span class="pm">Free follow-up</span></div>
+        </div>
+        <a class="btn btn-outline btn-full" href="#contact" style="color:var(--teal-l);border-color:rgba(10,147,150,.4)">Get Started</a>
+      </div>
+      <div class="pc pop reveal d2">
+        <div class="pop-tag">⭐ Most Popular</div>
+        <div class="pc-name">Smile Plus</div>
+        <div class="pc-desc">Complete care + whitening included.</div>
+        <div class="pc-price"><span class="pc-curr">₹</span><span class="pc-num">2,499</span></div>
+        <div class="pc-per">per comprehensive visit</div>
+        <div class="pc-div"></div>
+        <div class="pc-feat">
+          <div class="pf"><span class="ck">✓</span><span class="pt">Everything in Essential</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Full-mouth OPG X-ray</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Teeth whitening session</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Priority appointments</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">1 free follow-up visit</span></div>
+          <div class="pf"><span class="cx">✗</span><span class="pm">Dedicated coordinator</span></div>
+        </div>
+        <a class="btn btn-teal btn-full" href="#contact">Book This Plan</a>
+      </div>
+      <div class="pc reveal d3">
+        <div class="pc-name">Family Annual</div>
+        <div class="pc-desc">Full-year care for up to 4 members.</div>
+        <div class="pc-price"><span class="pc-curr">₹</span><span class="pc-num">9,999</span></div>
+        <div class="pc-per">per year · up to 4 members</div>
+        <div class="pc-div"></div>
+        <div class="pc-feat">
+          <div class="pf"><span class="ck">✓</span><span class="pt">Everything in Smile Plus</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Quarterly check-ups</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Emergency priority access</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Dedicated coordinator</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">10% off all procedures</span></div>
+          <div class="pf"><span class="ck">✓</span><span class="pt">Free paediatric visits</span></div>
+        </div>
+        <a class="btn btn-white btn-full" href="#contact">Get Family Plan</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:16px;font-size:.74rem;color:rgba(255,255,255,.25)">Indicative pricing. Confirmed after clinical assessment. 0% EMI available.</p>
+  </div>
+</section>
+
+<!-- ═══ HOURS ═══ -->
+<section id="hours">
+  <div class="wrap">
+    <div class="sh reveal" style="margin-bottom:20px">
+      <span class="eyebrow">When We're Open</span>
+      <h2>Clinic Hours</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="hours-card reveal">
+      <table class="hours-table">
+        <thead><tr><th>Day</th><th>Morning</th><th>Evening</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td>9AM–1PM</td><td>4–8PM</td><td><span class="tag-o">Open</span></td></tr>
+          <tr><td>Tuesday</td><td>9AM–1PM</td><td>4–8PM</td><td><span class="tag-o">Open</span></td></tr>
+          <tr><td>Wednesday</td><td>9AM–1PM</td><td>4–8PM</td><td><span class="tag-o">Open</span></td></tr>
+          <tr class="td"><td>Thursday ✦ Today</td><td>9AM–1PM</td><td>4–8PM</td><td><span class="tag-o">Today</span></td></tr>
+          <tr><td>Friday</td><td>9AM–1PM</td><td>4–8PM</td><td><span class="tag-o">Open</span></td></tr>
+          <tr><td>Saturday</td><td>9AM–2PM</td><td>—</td><td><span class="tag-o">Open</span></td></tr>
+          <tr><td>Sunday</td><td colspan="2" style="color:var(--slate-l);font-style:italic">Emergencies Only</td><td><span class="tag-c">Closed</span></td></tr>
+        </tbody>
+      </table>
+      <div class="hours-note">💡 Walk-ins welcome — WhatsApp us to skip the queue!</div>
+    </div>
+    <div class="emerg-card reveal d2">
+      <h3>🚨 Dental Emergency?</h3>
+      <p>Severe pain or broken tooth? We have priority same-day slots and extended hours — call us right now.</p>
+      <a href="tel:+919876543210" class="eph">📞 +91 98765 43210 — Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sh reveal" style="margin-bottom:18px">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Book Your Visit</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="ci-grid reveal">
+      <div class="ci-box">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Address</div>
+          <div class="ci-val">24 KNK Road, Nungambakkam, Chennai 600006</div>
+        </div>
+      </div>
+      <div class="ci-box">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-val"><a href="tel:+919876543210">+91 98765 43210</a></div>
+        </div>
+      </div>
+      <div class="ci-box">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">hello@smilezone.in</div>
+        </div>
+      </div>
+      <div class="ci-box">
+        <div class="ci-icon">⏰</div>
+        <div>
+          <div class="ci-label">Response</div>
+          <div class="ci-val">Within 2 hrs on working days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp — most prominent CTA on mobile -->
+    <a class="btn btn-wa btn-full reveal" href="https://wa.me/919876543210?text=Hi%20SmileZone!%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" style="margin-bottom:14px;font-size:.95rem;min-height:52px">
+      💬 Fastest: Book via WhatsApp in 30 seconds
+    </a>
+
+    <div class="form-card reveal d2">
+      <div class="form-title">📋 Or Fill the Form Below</div>
+      <form id="cForm" onsubmit="submitForm(event)" novalidate>
+        <div class="row2">
+          <div class="fg"><label>First Name *</label><input type="text" placeholder="Kavitha" required autocomplete="given-name"/></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Rajan" autocomplete="family-name"/></div>
+        </div>
+        <div class="fg"><label>Phone / WhatsApp *</label><input type="tel" placeholder="+91 98765 43210" required autocomplete="tel" inputmode="tel"/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"/></div>
+        <div class="fg">
+          <label>Service</label>
+          <select>
+            <option value="" disabled selected>Select a service…</option>
+            <option>General Consultation</option>
+            <option>Teeth Whitening</option>
+            <option>Dental Implants</option>
+            <option>Orthodontics / Aligners</option>
+            <option>Root Canal</option>
+            <option>Paediatric Dentistry</option>
+            <option>Smile Makeover</option>
+            <option>Emergency Care</option>
+          </select>
+        </div>
+        <div class="fg"><label>Preferred Date</label><input type="date"/></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell us your concern or preferred time…"></textarea></div>
+        <button type="submit" class="form-submit">Send & Request Appointment →</button>
+        <p class="form-privacy">🔒 We never share your details with anyone.</p>
+      </form>
+      <div class="form-success" id="fSuccess">
+        <span class="si">🎉</span>
+        <h3>Request Received!</h3>
+        <p>We'll confirm your appointment via phone or WhatsApp within a few hours.</p>
+        <a class="btn btn-wa" href="https://wa.me/919876543210" target="_blank" style="margin-top:16px">Also Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAP ═══ -->
+<section id="map">
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.0!2d80.2436!3d13.0566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267282f8c21e3%3A0xebf248bcb7a8f978!2sNungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1715000000000!5m2!1sen!2sin"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="SmileZone Dental – Nungambakkam Chennai">
+    </iframe>
+    <div class="map-card">
+      <div class="map-info">
+        <h4>🦷 SmileZone Dental</h4>
+        <p>24 KNK Road, Nungambakkam<br/>Chennai – 600006</p>
+      </div>
+      <a class="map-dir" href="https://maps.google.com/?q=Nungambakkam+Chennai" target="_blank" rel="noopener">📍 Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-logo">
+      <div class="fl-box">🦷</div>
+      <div>
+        <div class="fl-name">SmileZone Dental</div>
+        <span class="fl-city">Nungambakkam · Chennai</span>
+      </div>
+    </div>
+    <p class="footer-about">Premium dental care for Chennai families since 2009 — where your smile is always our priority.</p>
+    <div class="soc-row">
+      <a class="soc" href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a class="soc" href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a class="soc" href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#051923"/></svg>
+      </a>
+      <a class="soc" href="https://wa.me/919876543210" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      </a>
+    </div>
+    <div class="footer-grid">
+      <div class="fc">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Consultation</a></li>
+          <li><a href="#services">Teeth Whitening</a></li>
+          <li><a href="#services">Dental Implants</a></li>
+          <li><a href="#services">Orthodontics</a></li>
+          <li><a href="#services">Root Canal</a></li>
+          <li><a href="#services">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="#about">About Dr. Kavitha</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#hours">Clinic Hours</a></li>
+          <li><a href="#map">Find Us</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@smilezone.in">hello@smilezone.in</a></li>
+          <li><a href="https://wa.me/919876543210">WhatsApp Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SmileZone Dental, Nungambakkam, Chennai. All rights reserved.</p>
+      <p>Built for better smiles · <a href="https://wa.me/919876543210">Book via WhatsApp</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ JS ═══ -->
+<script>
+/* ── Navbar scroll ── */
+const nb = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nb.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ── Hamburger + Drawer ── */
+const hb  = document.getElementById('hamburger');
+const drw = document.getElementById('drawer');
+function toggleDrawer(open) {
+  hb.classList.toggle('open', open);
+  drw.classList.toggle('open', open);
+  drw.setAttribute('aria-hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+hb.addEventListener('click', () => toggleDrawer(!drw.classList.contains('open')));
+drw.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+
+/* ── Scroll Reveal ── */
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── Dot indicators for carousels ── */
+function bindDots(scrollId, dotsId) {
+  const sc = document.getElementById(scrollId);
+  const dt = document.getElementById(dotsId);
+  if (!sc || !dt) return;
+  const dots = dt.querySelectorAll('.dot');
+  sc.addEventListener('scroll', () => {
+    const max = sc.scrollWidth - sc.clientWidth;
+    if (max <= 0) return;
+    const idx = Math.round((sc.scrollLeft / max) * (dots.length - 1));
+    dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+  }, { passive: true });
+}
+bindDots('svcScroll', 'svcDots');
+bindDots('revScroll', 'revDots');
+
+/* ── Contact form ── */
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('cForm').style.display = 'none';
+  document.getElementById('fSuccess').style.display = 'block';
+}
+
+/* ── Active nav links ── */
+const secs = document.querySelectorAll('section[id]');
+const navA = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if(window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navA.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? '#fff' : ''; });
+}, { passive: true });
+</script>
+</body>
+</html>
